@@ -1,10 +1,10 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Warung 24 Jam: Shift Malam</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#07111f;font-family:system-ui}canvas{display:block;width:100vw;height:100vh;touch-action:none}#rotate{display:none;position:fixed;inset:0;background:#07111f;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px}@media(orientation:portrait){#rotate{display:flex}canvas{display:none}}</style></head>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#07111f;font-family:system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none}#rotate{display:none;position:fixed;inset:0;background:#07111f;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px}@media(orientation:portrait){#rotate{display:flex}canvas{display:none}}</style></head>
 <body><div id="rotate">🔄 Putar HP horizontal bos!<br>Warung 24 Jam main landscape.</div><canvas id="c"></canvas>
-<script src="https://cdn.jsdelivr.net/gh/GameFuseCo/game-fuse-js@de18168ac13a0c0d699cb1cba5f30e869d7ecd37/gameFuseFull.js"></script>
+<script defer src="https://cdn.jsdelivr.net/gh/GameFuseCo/game-fuse-js@de18168ac13a0c0d699cb1cba5f30e869d7ecd37/gameFuseFull.js"></script>
 <script>
-const cv=document.getElementById('c'),x=cv.getContext('2d');let W,H,DPR;
-function rs(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0)}addEventListener('resize',rs);rs();
+const cv=document.getElementById('c'),x=cv.getContext('2d',{alpha:false,desynchronized:true});let W,H,DPR,rsT;
+function rs(){DPR=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;let w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}x.setTransform(DPR,0,0,DPR,0,0)}function rsD(){clearTimeout(rsT);rsT=setTimeout(rs,80)}addEventListener('resize',rsD);addEventListener('orientationchange',()=>setTimeout(rs,120));rs();
 const ITEMS=[
 {icon:'☕',name:'Kopi Hitam',short:'Kopi',price:8000,unlock:1},{icon:'🍜',name:'Indomie',price:12000,unlock:1},
 {icon:'🍚',name:'Nasi Telur',short:'Nasi Tlr',price:15000,unlock:1},{icon:'🧋',name:'Es Teh',price:5000,unlock:1},
@@ -226,10 +226,10 @@ function wrap(s,a,b,max,size=17,col='#fff',lh=22,align='left'){x.font=size+'px s
  for(let w of words){let t=line?line+' '+w:w;if(x.measureText(t).width>max&&line){txt(line,a,y,size,col,align,false);y+=lh;line=w}else line=t}
  if(line)txt(line,a,y,size,col,align,false);return y}
 function btn(x0,y0,w,h,label,fn,col='#ff7b00',size){buttons.push({x:x0,y:y0,w,h,fn});rr(x0,y0,w,h,h/2,col);txt(label,x0+w/2,y0+h/2,size||Math.min(22,h*.4),'#fff','center')}
-function txtS(str,a,b,size=16,col='#fff',align='left',bold=true){x.save();x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=6;x.shadowOffsetY=2;txt(str,a,b,size,col,align,bold);x.restore()}
+function txtS(str,a,b,size=16,col='#fff',align='left',bold=true){x.save();x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=3;x.shadowOffsetY=2;txt(str,a,b,size,col,align,bold);x.restore()}
 function circleBtn(cx,cy,r,icon,label,fn,col){buttons.push({x:cx-r,y:cy-r,w:r*2,h:r*2,fn});
  let g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.15,cx,cy,r);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.35,col);g.addColorStop(1,col);
- x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=10;x.shadowOffsetY=3;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.restore();
+ x.save();x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=5;x.shadowOffsetY=3;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.restore();
  x.strokeStyle='rgba(255,255,255,.65)';x.lineWidth=2;x.beginPath();x.arc(cx,cy,r-1,0,7);x.stroke();
  txt(icon,cx,cy-2,r*.72,'#fff','center');txtS(label,cx,cy+r+11,Math.min(12,W*.012),'#fff','center')}
 function clock(){let p=1-Math.max(0,time)/cfg().time,mins=mode=='sahur'?210+p*150:22*60+p*360;return String(Math.floor(mins/60)%24).padStart(2,'0')+'.'+String(Math.floor(mins%60)).padStart(2,'0')}
@@ -737,7 +737,7 @@ function drawOrderBubble(t){
  let s=Math.min(W/1000,H/560),nm=cust.anomaly?cust.ch.name.split('').reverse().join(''):cust.ch.name;
  let groups=[];cust.order.forEach(i=>{let g=groups.find(g=>g.i==i);if(g)g.q++;else groups.push({i,q:1})});
  let cellW=116*s,bw=Math.max(330*s,groups.length*cellW+30*s),bh=172*s,bx=W/2-bw/2,by=H*.218;
- x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=16;x.shadowOffsetY=6;
+ x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=8;x.shadowOffsetY=6;
  rr(bx,by,bw,bh,20*s,'rgba(255,247,237,.97)');x.restore();
  x.strokeStyle='#ea580c';x.lineWidth=3*s;x.beginPath();x.roundRect(bx,by,bw,bh,20*s);x.stroke();
  poly([[W/2-13*s,by+bh-2],[W/2+13*s,by+bh-2],[W/2,by+bh+18*s]],'rgba(255,247,237,.97)');
@@ -886,7 +886,7 @@ function draw(t){buttons=[];drawBG(t);
  // nampan sungguhan di meja depan (ketuk = kosongkan)
  {let tcx=W/2,tcy=H*.852,tw=Math.min(W*.27,350);
   buttons.push({x:tcx-tw/2,y:tcy-26,w:tw,h:52,fn:()=>{if(tray.length){tray=[];beep(300,.08)}}});
-  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=12;x.shadowOffsetY=5;
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=6;x.shadowOffsetY=5;
   ell(tcx,tcy,tw/2,25,'#92400e');x.restore();
   ell(tcx,tcy-3,tw/2-6,21,'#b45309');ell(tcx,tcy-4,tw/2-16,16,'#d97706');
   tray.forEach((fi,k)=>drawFood(fi,tcx+(k-(tray.length-1)/2)*Math.min(56,tw/7),tcy-12,.62,t))}
