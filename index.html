@@ -1,10 +1,10 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Warung 24 Jam: Shift Malam</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#07111f;font-family:system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none}#rotate{display:none;position:fixed;inset:0;background:#07111f;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px}@media(orientation:portrait){#rotate{display:flex}canvas{display:none}}</style></head>
-<body><div id="rotate">🔄 Putar HP horizontal bos!<br>Warung 24 Jam main landscape.</div><canvas id="c"></canvas>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#07111f;font-family:system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;-webkit-tap-highlight-color:transparent}#apkBtn{position:fixed;top:10px;right:10px;z-index:30;background:#16a34a;color:#fff;font:700 19px system-ui;padding:16px 22px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);border:3px solid #bbf7d0;min-height:56px;box-sizing:border-box;display:flex;align-items:center}#rotate{display:none;position:fixed;inset:0;background:#07111f;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px}@media(orientation:portrait){#rotate{display:flex}canvas{display:none}}</style></head>
+<body><a id="apkBtn" href="https://adyshinyo.github.io/warung-24-jam/warung-24-jam.apk" download>⬇️ DOWNLOAD APK</a><div id="rotate">🔄 Putar HP horizontal bos!<br>Warung 24 Jam main landscape.</div><canvas id="c"></canvas>
 <script defer src="https://cdn.jsdelivr.net/gh/GameFuseCo/game-fuse-js@de18168ac13a0c0d699cb1cba5f30e869d7ecd37/gameFuseFull.js"></script>
 <script>
-const cv=document.getElementById('c'),x=cv.getContext('2d',{alpha:false,desynchronized:true});let W,H,DPR,rsT;
-function rs(){DPR=Math.min(devicePixelRatio||1,1.25);W=innerWidth;H=innerHeight;let w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}x.setTransform(DPR,0,0,DPR,0,0)}function rsD(){clearTimeout(rsT);rsT=setTimeout(rs,80)}addEventListener('resize',rsD);addEventListener('orientationchange',()=>setTimeout(rs,120));rs();
+const apkBtn=document.getElementById('apkBtn');if(location.protocol=='file:')apkBtn.style.display='none';let apkShown=true;const cv=document.getElementById('c'),x=cv.getContext('2d',{alpha:false,desynchronized:true});let W,H,DPR,rsT;
+function rs(){DPR=Math.min(devicePixelRatio||1,W<1100?1:1.25);W=innerWidth;H=innerHeight;let w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}x.setTransform(DPR,0,0,DPR,0,0)}function rsD(){clearTimeout(rsT);rsT=setTimeout(rs,80)}addEventListener('resize',rsD);addEventListener('orientationchange',()=>setTimeout(rs,120));rs();
 const ITEMS=[
 {icon:'☕',name:'Kopi Hitam',short:'Kopi',price:8000,unlock:1},{icon:'🍜',name:'Indomie',price:12000,unlock:1},
 {icon:'🍚',name:'Nasi Telur',short:'Nasi Tlr',price:15000,unlock:1},{icon:'🧋',name:'Es Teh',price:5000,unlock:1},
@@ -768,26 +768,22 @@ function drawCust(t){if(!cust||!cust.ch)return;let age=Math.min(1,Math.max(0,(Da
 }
 function panel(){rr(W*.15,H*.285,W*.70,H*.565,24,'rgba(2,6,23,.74)');x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1.5;x.beginPath();x.roundRect(W*.15,H*.285,W*.70,H*.565,24);x.stroke()}
 function drawMenu(){
- // Layout berskala satu unit (s) agar tidak bertumpuk di HP 20:9 maupun 16:9
- let s=Math.min(W/1000,H/560),cx=W/2,y=H*.255;
- txtS('🌙 SHIFT MALAM',cx,y,40*s,'#ffd166','center');y+=34*s;
- txtS(cfg().name+' • Target Rp'+cfg().target.toLocaleString('id-ID')+' • Tabungan Rp'+save.bank.toLocaleString('id-ID'),cx,y,15*s,'#fff','center');y+=20*s;
- let bw=252*s,bh=54*s,gap=16*s;
- btn(cx-bw-gap/2,y,bw,bh,'▶ MULAI',start,'rgba(22,163,74,.92)',23*s);
- btn(cx+gap/2,y,bw,bh,'🌅 SAHUR RUSH',startSahur,'rgba(234,88,12,.95)',23*s);y+=bh+17*s;
- txtS('Sahur: menu & pelanggan baru • bungkus • target Rp280rb',cx,y,12.5*s,'#ffedd5','center');y+=18*s;
+ let cx=W/2,y=H*.235;
+ txtS('🌙 SHIFT MALAM',cx,y,Math.max(30,H*.085),'#ffd166','center');y+=H*.055;
+ txtS(cfg().name+' • Target Rp'+cfg().target.toLocaleString('id-ID')+' • Tabungan Rp'+save.bank.toLocaleString('id-ID'),cx,y,Math.max(14,H*.038),'#fff','center');y+=H*.035;
+ let bw=Math.min(W*.36,340),bh=Math.max(58,H*.155),gap=18;
+ btn(cx-bw-gap/2,y,bw,bh,'▶ MULAI',start,'rgba(22,163,74,.95)',Math.max(22,H*.058));
+ btn(cx+gap/2,y,bw,bh,'🌅 SAHUR RUSH',startSahur,'rgba(234,88,12,.97)',Math.max(22,H*.058));y+=bh+H*.035;
  let labels=[['👥 KARAKTER',()=>{gallery=save.playerChar||0;state='chars'}],['🏆 PAPAN SKOR',()=>{state='board';refreshBoard()}],['📜 ATURAN',()=>state='rules'],['🛠️ UPGRADE',()=>state='shop']];
- let sw=176*s,sh=38*s,sg=10*s,total=sw*4+sg*3;
- labels.forEach((L,i)=>btn(cx-total/2+i*(sw+sg),y,sw,sh,L[0],L[1],'rgba(15,23,42,.62)',15*s));y+=sh+24*s;
- // angka malam satu baris terpisah
- let r=16*s,sp=42*s,rowW=sp*9;
- txtS('Malam',cx-rowW/2-38*s,y,13*s,'#fff','center');
+ let sw=Math.min(W*.225,215),sh=Math.max(52,H*.135),sg=12,total=sw*4+sg*3;
+ labels.forEach((L,i)=>btn(cx-total/2+i*(sw+sg),y,sw,sh,L[0],L[1],'rgba(15,23,42,.72)',Math.max(16,H*.042)));y+=sh+H*.055;
+ let r=Math.max(21,H*.052),sp=Math.max(48,r*2+8),rowW=sp*9;
+ txtS('Malam',cx-rowW/2-42,y,15,'#fff','center');
  for(let i=1;i<=10;i++){let nx=cx-rowW/2+(i-1)*sp;
-  buttons.push({x:nx-r,y:y-r,w:r*2,h:r*2,fn:()=>{if(i<=save.night){night=i;beep(700,.06)}}});
-  x.save();x.globalAlpha=i<=save.night?1:.4;x.fillStyle=i==night?'rgba(245,158,11,.95)':'rgba(15,23,42,.62)';
+  buttons.push({x:nx-sp/2,y:y-sp/2,w:sp,h:sp,fn:()=>{if(i<=save.night){night=i;beep(700,.06)}}});
+  x.save();x.globalAlpha=i<=save.night?1:.4;x.fillStyle=i==night?'rgba(245,158,11,.95)':'rgba(15,23,42,.72)';
   x.beginPath();x.arc(nx,y,r,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.5;x.stroke();x.restore();
-  txt(String(i),nx,y,14*s,'#fff','center')}y+=34*s;
- txtS('🎯 Misi: layani '+Math.min(20,6+night*2)+' • tolak '+Math.min(6,2+Math.floor(night/2))+' anomali • combo x'+Math.min(10,3+night)+' • tanpa kesalahan',cx,y,13.5*s,'#fde68a','center')}
+  txt(String(i),nx,y,16,'#fff','center')}}
 let celebT=0,celebLine='',celebIdx=-1;
 const CELEB={'Pak Haji Rahman':'Assalamualaikum, siap jaga warung!','Mbak Rina':'Siap, Kak! Warung kubuka!','Bang Dedi':'Gas, Bang! Kopi satu!','Bu Guru Sari':'Ayo belajar sambil ngopi!','Mas Bima':'Paket datang, warung jalan!','Neng Sari':'Halo Kak, siap begadang!','Pak Jaka':'Aman terkendali, Bos!','Dek Fajar':'Siap, Kak! Es teh dulu!','Bu Tini':'Sini Nak, Ibu masakkan!','Kang Ujang':'Gas terus, jangan ngantuk!','Mbah Warti':'Alon-alon asal kelakon, Nak.','Mas Gilang':'Satu lagu buat warung ini!','Bu Ratna PKK':'Ayo ibu-ibu, merapat!','Dimas Anak Kos':'Tanggal tua tetap gaya!','Pak Slamet Angkot':'Berangkat! Warung buka!','Pak Darman Palang':'Kereta lewat, warung aman!','Kang Asep Becak':'Ngayuh pelan, rezeki datang!','Bidan Ayu':'Sehat selalu ya, Kak!','Rian Futsal':'Gol! Warung juara!','Mbah Sumi Jamu':'Jamu dulu biar sehat, Nak!','Juragan Pasar':'Warung ini memang terbaik!'};
 function pickVoiceId(g){try{let vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('id'));if(!vs.length)return null;let f=/gadis|damayanti|female|wanita|perempuan|siti|dewi|ayu|rina/i,m=/andika|ardi|budi|lelaki|pria|dimas|rizky/i;let hit=vs.find(v=>g=='f'?f.test(v.name):(m.test(v.name)||(/male/i.test(v.name)&&!f.test(v.name))));if(hit)return hit;return vs.length>1?(g=='f'?vs[0]:vs[vs.length-1]):vs[0]}catch(e){return null}}
@@ -831,9 +827,9 @@ function drawChars(t){
  txt(ch.name,px,H*.665,21*s,'#fff','center');
  txt(ch.role,px,H*.693,13.5*s,'#fde68a','center',false);
  txt('Favorit: '+ITEMS[ch.fav].name,px,H*.718,13*s,'#e2e8f0','center',false);
- let bw2=190*s,bh2=46*s;
- btn(px-bw2/2,H*.745,bw2,bh2,gallery==sel?'✓ SUDAH DIPILIH':'✔ PILIH',()=>{save.playerChar=gallery;persist();beep(880,.12);startCeleb(gallery);setTimeout(()=>{if(state=='chars')state='menu'},1650)},gallery==sel?'rgba(71,85,105,.9)':'rgba(22,163,74,.95)',19*s);
- btn(W*.085,H*.745,150*s,46*s,'◀ KEMBALI',()=>state='menu','rgba(220,38,38,.88)',16*s)}
+ let bw2=Math.max(200,190*s),bh2=Math.max(56,46*s);
+ btn(px-bw2/2,H*.735,bw2,bh2,gallery==sel?'✓ SUDAH DIPILIH':'✔ PILIH',()=>{save.playerChar=gallery;persist();beep(880,.12);startCeleb(gallery);setTimeout(()=>{if(state=='chars')state='menu'},1650)},gallery==sel?'rgba(71,85,105,.9)':'rgba(22,163,74,.95)',19*s);
+ btn(W*.085,H*.735,Math.max(160,150*s),Math.max(56,46*s),'◀ KEMBALI',()=>state='menu','rgba(220,38,38,.88)',16*s)}
 function drawRules(){panel();txt('📜 ATURAN & HADIAH',W/2,H*.335,Math.min(27,W*.027),'#ffd166','center');
  let lines=['✅ Pesanan benar: harga menu + tip kecepatan, favorit, dan combo.',
  '👁️ Tolak anomali: +250 skor + bonus keberanian Rp5.000.',
@@ -845,22 +841,22 @@ function drawRules(){panel();txt('📜 ATURAN & HADIAH',W/2,H*.335,Math.min(27,W
  '🌙 Selesaikan malam untuk membuka menu & malam berikutnya.',
  '🌅 SAHUR RUSH: menu/pelanggan/event baru, pesanan 🛍️ wajib dibungkus, sajikan cepat = ⚡RUSH tip x1,5.'];
  lines.forEach((t,i)=>txt(t,W*.20,H*.40+i*H*.048,Math.min(16.5,W*.0165),'#fff'));
- btn(W*.44,H*.775,W*.12,42,'KEMBALI',()=>state='menu','rgba(220,38,38,.85)',15)}
+ btn(W*.41,H*.765,W*.18,56,'KEMBALI',()=>state='menu','rgba(220,38,38,.85)',15)}
 function drawShop(){panel();txt('🛠️ UPGRADE • Tabungan Rp'+save.bank.toLocaleString('id-ID'),W/2,H*.335,Math.min(25,W*.025),'#ffd166','center');
  UPGRADES.forEach((u,i)=>{let col=i%3,row=Math.floor(i/3),bx=W*(.185+col*.225),by=H*(.385+row*.205),owned=save.upgrades[u.id];
   rr(bx,by,W*.205,H*.175,14,owned?'rgba(22,101,52,.82)':'rgba(255,255,255,.90)');
   txt(u.icon+' '+u.name,bx+12,by+24,Math.min(16,W*.016),owned?'#fff':'#7c2d12');wrap(u.desc,bx+12,by+50,W*.18,13,owned?'#dcfce7':'#475569',16);
-  btn(bx+12,by+H*.115,W*.18,32,owned?'✅ TERPASANG':'BELI Rp'+u.cost.toLocaleString('id-ID'),()=>{if(!owned&&save.bank>=u.cost){save.bank-=u.cost;save.upgrades[u.id]=true;persist();beep(990,.15)}else beep(180,.15)},owned?'rgba(22,101,52,.9)':save.bank>=u.cost?'rgba(22,163,74,.92)':'rgba(100,116,139,.85)',13)});
- btn(W*.44,H*.795,W*.12,40,'KEMBALI',()=>state='menu','rgba(220,38,38,.85)',15)}
+  btn(bx+12,by+H*.105,W*.18,Math.max(44,H*.115),owned?'✅ TERPASANG':'BELI Rp'+u.cost.toLocaleString('id-ID'),()=>{if(!owned&&save.bank>=u.cost){save.bank-=u.cost;save.upgrades[u.id]=true;persist();beep(990,.15)}else beep(180,.15)},owned?'rgba(22,101,52,.9)':save.bank>=u.cost?'rgba(22,163,74,.92)':'rgba(100,116,139,.85)',13)});
+ btn(W*.41,H*.785,W*.18,54,'KEMBALI',()=>state='menu','rgba(220,38,38,.85)',15)}
 function drawBoard(){panel();txt('🏆 PAPAN SKOR',W/2,H*.335,Math.min(27,W*.027),'#ffd166','center');
  txt(boardStatus,W/2,H*.375,14,'#cbd5e1','center',false);
  let list=boardEntries.length?boardEntries:(save.localBoard||[]);
  if(!list.length)txt('Belum ada skor. Selesaikan satu shift!',W/2,H*.50,17,'#fff','center');
  list.slice(0,5).forEach((e,i)=>{let y=H*(.435+i*.058);txt((i+1)+'.',W*.32,y,18,i==0?'#ffd166':'#fff');txt(String(e.name||'Pemain').slice(0,24),W*.37,y,18,'#fff');txt('⭐ '+Number(e.score||0).toLocaleString('id-ID'),W*.60,y,18,'#fde68a')});
  txt('Nama kamu: '+(save.playerName||'Pemain Warung')+' • Terbaik: '+save.best,W/2,H*.735,14,'#e2e8f0','center',false);
- btn(W*.26,H*.77,W*.15,40,'✏️ GANTI NAMA',()=>{let n=prompt('Nama untuk papan skor:',save.playerName||'Pemain Warung');if(n&&n.trim()){save.playerName=n.trim().slice(0,24);persist()}},'rgba(71,85,105,.85)',14);
- btn(W*.43,H*.77,W*.14,40,'🔄 MUAT ULANG',refreshBoard,'rgba(37,99,235,.85)',14);
- btn(W*.59,H*.77,W*.14,40,'KEMBALI',()=>state='menu','rgba(220,38,38,.85)',14)}
+ btn(W*.235,H*.765,W*.17,54,'✏️ GANTI NAMA',()=>{let n=prompt('Nama untuk papan skor:',save.playerName||'Pemain Warung');if(n&&n.trim()){save.playerName=n.trim().slice(0,24);persist()}},'rgba(71,85,105,.85)',14);
+ btn(W*.42,H*.765,W*.16,54,'🔄 MUAT ULANG',refreshBoard,'rgba(37,99,235,.85)',14);
+ btn(W*.595,H*.765,W*.16,54,'KEMBALI',()=>state='menu','rgba(220,38,38,.85)',14)}
 function drawOver(){panel();let win=cust&&cust.win;txt(mode=='sahur'?(win?'🌞 SAHUR TUNTAS!':'🌥️ SAHUR GAGAL'):(win?'🌅 TARGET TERCAPAI!':'🌧️ SHIFT GAGAL'),W/2,H*.35,Math.min(36,W*.036),win?'#ffd166':'#fca5a5','center');
  txt('Skor '+score+' • Combo terbaik x'+bestCombo+' • Reputasi '+rep+'%',W/2,H*.425,Math.min(20,W*.02),'#fff','center');
  txt(mode=='sahur'?('Dilayani '+served+' • Bungkus '+bungkusCount+' • ⚡RUSH '+rushCount+' • Terbaik '+Math.max(save.sahurBest||0,score)):('Dilayani '+served+' • Anomali ditolak '+rejectedAnomaly+' • Kotak kejutan '+bonusBox),W/2,H*.48,Math.min(18,W*.018),'#e2e8f0','center');
@@ -869,11 +865,11 @@ function drawOver(){panel();let win=cust&&cust.win;txt(mode=='sahur'?(win?'🌞 
  if(cust.missionDone){let mt=cust.missionDone.map(m=>(m.done?'✅':'⬜')+' '+m.icon+' '+m.prog+'/'+m.goal).join('   ');
   txt('🎯 '+mt+' • Bonus misi Rp'+cust.missionBonus.toLocaleString('id-ID'),W/2,H*.635,Math.min(15,W*.015),'#fde68a','center')}
  if(win&&night==10)txt('👑 JURAGAN WARUNG 24 JAM!'+(cust.championBonus?' Bonus Rp100.000':''),W/2,H*.675,Math.min(20,W*.02),'#ffd166','center');
- if(mode=='sahur')btn(W*.30,H*.715,W*.19,50,'🌅 SAHUR LAGI',mainLagi,'rgba(234,88,12,.92)');
- else if(win&&night<10)btn(W*.30,H*.715,W*.19,50,'▶ MALAM '+(night+1),mainLagi,'rgba(22,163,74,.92)');
- else btn(W*.30,H*.715,W*.19,50,'🔄 MAIN LAGI',mainLagi,'rgba(22,163,74,.92)');
- btn(W*.51,H*.715,W*.19,50,'🏪 MENU',()=>{mode='malam';state='menu'},'rgba(37,99,235,.9)')}
-function draw(t){buttons=[];drawBG(t);
+ if(mode=='sahur')btn(W*.30,H*.715,W*.20,60,'🌅 SAHUR LAGI',mainLagi,'rgba(234,88,12,.92)');
+ else if(win&&night<10)btn(W*.30,H*.715,W*.20,60,'▶ MALAM '+(night+1),mainLagi,'rgba(22,163,74,.92)');
+ else btn(W*.30,H*.715,W*.20,60,'🔄 MAIN LAGI',mainLagi,'rgba(22,163,74,.92)');
+ btn(W*.51,H*.715,W*.20,60,'🏪 MENU',()=>{mode='malam';state='menu'},'rgba(37,99,235,.9)')}
+function draw(t){buttons=[];let showApk=state!='play'&&location.protocol!='file:';if(showApk!=apkShown){apkShown=showApk;apkBtn.style.display=showApk?'flex':'none'}drawBG(t);
  if(state=='play'){let hs=Math.min(16,W*.016);
  txtS('💰 Rp'+money.toLocaleString('id-ID')+' / '+cfg().target/1000+'rb',14,17,hs);
  txtS('❤️ '+rep+'%',W*.80,17,hs,rep<35?'#fca5a5':'#fff','center');
@@ -914,7 +910,7 @@ function draw(t){buttons=[];drawBG(t);
    if(!open)txt('🔒',cx,cy,Math.min(15,sp*.32),'#fff','center');
    if(cnt){ell(cx+sp*.32,cy-20,9,9,'#dc2626');txt(String(cnt),cx+sp*.32,cy-19.5,11,'#fff','center')}})}
  // tombol aksi bulat transparan kanan
- {let r=Math.min(34,W*.034),bx=W-r-18;
+ {let r=Math.max(42,Math.min(50,W*.045)),bx=W-r-16;
   circleBtn(bx,H*.60,r,'✅','SAJIKAN',serve,'rgba(22,163,74,.82)');
   circleBtn(bx,H*.60+r*2+26,r*.88,mode=='sahur'?'⏭️':'🚫',mode=='sahur'?'LEWATI':'TOLAK',reject,'rgba(220,38,38,.78)');
   circleBtn(r+18,H*.63,r*.88,mode=='sahur'?'🛍️':'🔍',mode=='sahur'?'BUNGKUS':'CEK CIRI',inspect,mode=='sahur'?'rgba(234,88,12,.85)':'rgba(124,58,237,.72)')}
@@ -926,9 +922,9 @@ function loop(ts){let dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   nextEventIn-=dt;if(nextEventIn<=0&&time>25&&eventFired<(mode=='sahur'?3:night>=10?3:night>=3?2:1)){fireEvent();nextEventIn=(mode=='sahur'?40:night>=10?38:55)+Math.random()*30}if(cust&&cust.ch){cust.patience-=dt;
   if(cust.patience<=0){rep-=10;combo=0;mistakes++;msg='⏳ Pergi! -10❤️';msgT=2;if(rep<=0){rep=0;end(false)}else newCust()}}
   if(time<=0){time=0;end(money>=cfg().target&&rep>0)}}
- if(msgT>0)msgT-=dt;if(celebT>0)celebT-=dt;if(floatT>0)floatT-=dt;if(shake>0)shake=Math.max(0,shake-dt*30);draw(ts/1000);requestAnimationFrame(loop)}requestAnimationFrame(loop);
-cv.addEventListener('pointerdown',e=>{let r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
- for(let i=buttons.length-1;i>=0;i--){let b=buttons[i];if(px>=b.x&&px<=b.x+b.w&&py>=b.y&&py<=b.y+b.h){b.fn();break}}});
+ if(msgT>0)msgT-=dt;if(celebT>0)celebT-=dt;if(floatT>0)floatT-=dt;if(shake>0)shake=Math.max(0,shake-dt*30);if(state=='play'||ts-(loop._d||0)>=33){loop._d=ts;draw(ts/1000)}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+cv.addEventListener('pointerdown',e=>{e.preventDefault();let r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,PAD=12;
+ for(let i=buttons.length-1;i>=0;i--){let b=buttons[i];if(px>=b.x-PAD&&px<=b.x+b.w+PAD&&py>=b.y-PAD&&py<=b.y+b.h+PAD){b.fn();break}}},{passive:false});
 addEventListener('keydown',e=>{if(state=='play'&&e.key>='1'&&e.key<='9'&&unlocked(+e.key-1))tray.push(+e.key-1);
  if(e.key=='0'&&state=='play'&&unlocked(9))tray.push(9);
  let qi='qwertyuiop'.indexOf(e.key.toLowerCase());if(qi>=0&&state=='play'&&unlocked(10+qi)&&tray.length<6)tray.push(10+qi);

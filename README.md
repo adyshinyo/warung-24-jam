@@ -4,6 +4,8 @@ Game browser Indonesia: jaga warung malam, layani pelanggan asli, tolak anomali 
 
 **Main:** https://adyshinyo.github.io/warung-24-jam/ · juga di https://adyshinyo.itch.io/warung-24-jam
 
+**Download APK Android:** https://adyshinyo.github.io/warung-24-jam/warung-24-jam.apk
+
 ## Cara main
 1. Pilih penjaga warung, tekan mulai.
 2. Baca pesanan pelanggan, ketuk menu ke nampan.
