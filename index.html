@@ -1,11 +1,11 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Warung 24 Jam: Shift Malam</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#07111f;font-family:system-ui}canvas{display:block;width:100vw;height:100dvh;touch-action:none;-webkit-tap-highlight-color:transparent}#apkBtn{position:fixed;top:10px;right:10px;z-index:30;background:#16a34a;color:#fff;font:700 13px system-ui;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);border:3px solid #bbf7d0;min-height:40px;box-sizing:border-box;display:flex;align-items:center}#rotate{display:none;position:fixed;inset:0;z-index:40;background:#07111f;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px}@media(orientation:portrait){#rotate{display:flex}canvas{display:none}}</style></head>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#07111f;font-family:system-ui}canvas{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;-webkit-tap-highlight-color:transparent}#apkBtn{position:fixed;top:10px;right:10px;z-index:30;background:#16a34a;color:#fff;font:700 13px system-ui;padding:9px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.45);border:3px solid #bbf7d0;min-height:40px;box-sizing:border-box;display:flex;align-items:center}#rotate{display:none;position:fixed;inset:0;z-index:40;background:#07111f;color:#fff;align-items:center;justify-content:center;text-align:center;font-size:24px;padding:24px}@media(orientation:portrait){#rotate{display:flex}canvas{display:none}}</style></head>
 <body><a id="apkBtn" href="https://adyshinyo.github.io/warung-24-jam/warung-24-jam.apk" download>⬇️ APK</a><div id="rotate">🔄 Putar HP horizontal bos!<br>Warung 24 Jam main landscape.</div><canvas id="c"></canvas>
 <script defer src="https://cdn.jsdelivr.net/gh/GameFuseCo/game-fuse-js@de18168ac13a0c0d699cb1cba5f30e869d7ecd37/gameFuseFull.js"></script>
 <script>
-const apkBtn=document.getElementById('apkBtn');if(location.protocol=='file:')apkBtn.style.display='none';let apkShown=true;const cv=document.getElementById('c'),x=cv.getContext('2d',{alpha:false,desynchronized:true});let W,H,DPR=1,rsT,scaleCap=2,frameEMA=16,lastScaleAdj=0;
-function targetDPR(){return Math.max(1,Math.min(devicePixelRatio||1,2,Math.sqrt(1800000/Math.max(1,W*H))))}
-function rs(){W=innerWidth;H=innerHeight;DPR=Math.min(targetDPR(),scaleCap);let w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}x.setTransform(DPR,0,0,DPR,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'}function rsD(){clearTimeout(rsT);rsT=setTimeout(rs,80)}addEventListener('resize',rsD);addEventListener('orientationchange',()=>setTimeout(rs,120));rs();
+const apkBtn=document.getElementById('apkBtn');if(location.protocol=='file:')apkBtn.style.display='none';let apkShown=true;const cv=document.getElementById('c'),x=cv.getContext('2d',{alpha:false});let W,H,DPR=1,rsT,scaleCap=1.5,frameEMA=16,lastScaleAdj=0;
+function targetDPR(){return Math.max(1,Math.min(devicePixelRatio||1,1.5,Math.sqrt(1800000/Math.max(1,W*H))))}
+function rs(force){let nw=innerWidth,nh=innerHeight;if(!force&&typeof state!=='undefined'&&state=='play'&&W&&Math.abs(nw-W)<2&&Math.abs(nh-H)<90)return;W=nw;H=nh;DPR=Math.min(targetDPR(),scaleCap);let w=Math.round(W*DPR),h=Math.round(H*DPR);if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}x.setTransform(DPR,0,0,DPR,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='medium'}function rsD(){clearTimeout(rsT);rsT=setTimeout(()=>rs(),80)}addEventListener('resize',rsD);addEventListener('orientationchange',()=>setTimeout(()=>rs(true),120));rs(true);
 const ITEMS=[
 {icon:'☕',name:'Kopi Hitam',short:'Kopi',price:8000,unlock:1},{icon:'🍜',name:'Indomie',price:12000,unlock:1},
 {icon:'🍚',name:'Nasi Telur',short:'Nasi Tlr',price:15000,unlock:1},{icon:'🧋',name:'Es Teh',price:5000,unlock:1},
@@ -319,7 +319,7 @@ function drawBG(t){let sahur=mode=='sahur';let blackout=state=='play'&&eventNow&
  if(state=='play'&&night==8){for(let i=0;i<24;i++){let fx=W*(.04+i*.04),fy=H*.13+Math.sin(i*1.7)*7;poly([[fx,fy],[fx+W*.032,fy],[fx+W*.016,fy+26]],['#38bdf8','#f59e0b','#ef4444','#22c55e','#e879f9'][i%5])}
   txt('🏮',W*.08,H*.30,34,'#fff','center');txt('🏮',W*.92,H*.30,34,'#fff','center');megaMendung(W*.5,H*.115,Math.min(W,H)/520,'rgba(56,189,248,.9)')}
  if(state=='play'&&night>=6){for(let i=0;i<18;i++){let lx=W*(.06+i*.052),ly=H*.145+Math.sin(i*2.1+t*2)*4;glow(lx,ly,26,'rgba(253,224,71,.30)');ell(lx,ly,3.5,3.5,i%3?'#fde68a':'#fca5a5')}}
- let flicker=dark?.55:(dim?.72:1)*(Math.sin(t*31)>.96?.45:1);
+ let flicker=dark?.55:(dim?.72:1);
  x.save();x.globalAlpha=flicker;glow(W/2,H*.205,W*.30,'rgba(248,113,113,.20)');
  txt(sahur?'🌅 SAHUR RUSH':'🏪 WARUNG 24 JAM',W/2,H*.185,Math.min(38,W*.04),'#fff7ed','center');
  x.restore();
@@ -936,7 +936,7 @@ function draw(t){buttons=[];let showApk=state!='play'&&location.protocol!='file:
  if(floatT>0){x.save();x.globalAlpha=Math.min(1,floatT);txtS(floatTxt,W/2,H*.76-(1.6-floatT)*26,Math.min(22,W*.022),'#fde68a','center');x.restore()}
  if(paused)drawPauseOverlay();drawPauseControls()}
 function loop(ts){let rawMs=last?ts-last:16,dt=Math.min(.05,rawMs/1000||0);last=ts;
- if(state=='play'&&!paused&&rawMs>0&&rawMs<250){frameEMA=frameEMA*.92+rawMs*.08;if(ts-lastScaleAdj>2500){if(frameEMA>24&&scaleCap>1){scaleCap=Math.max(1,scaleCap*.8);rs();lastScaleAdj=ts;frameEMA=16}else if(frameEMA<13.5&&scaleCap<2){scaleCap=Math.min(2,scaleCap*1.15);rs();lastScaleAdj=ts;frameEMA=16}}}
+
  if(state=='play'&&!paused){time-=dt;
   if(bannerT>0)bannerT-=dt;if(missionToastT>0)missionToastT-=dt;if(tipDoubleT>0)tipDoubleT-=dt;if(catRunT>0)catRunT-=dt;
   if(eventNow){eventT-=dt;if(eventT<=0)eventNow=null}
